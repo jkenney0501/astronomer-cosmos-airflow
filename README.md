@@ -160,6 +160,11 @@ COPY --chown=astro:0 dbt /usr/local/airflow/dbt
 # Create virtual environment and install dbt
 RUN python -m venv /usr/local/airflow/dbt_venv && \
     /usr/local/airflow/dbt_venv/bin/pip install --no-cache-dir dbt-snowflake==1.11.2
+
+# Alternatively:
+RUN python -m venv /usr/local/airflow/dbt_venv && \
+    /usr/local/airflow/dbt_venv/bin/pip install --no-cache-dir dbt-snowflake==1.11.2 && \
+    /usr/local/airflow/dbt_venv/bin/dbt deps --project-dir /usr/local/airflow/dbt/<your project>   <-- this is the better way to do it vs using the operator but that way isnt terrible by any means
 ```
 
 ### Configuration Notes
