@@ -164,7 +164,7 @@ RUN python -m venv /usr/local/airflow/dbt_venv && \
 # Alternatively:
 RUN python -m venv /usr/local/airflow/dbt_venv && \
     /usr/local/airflow/dbt_venv/bin/pip install --no-cache-dir dbt-snowflake==1.11.2 && \
-    /usr/local/airflow/dbt_venv/bin/dbt deps --project-dir /usr/local/airflow/dbt/<your project>   <-- this is the better way to do it vs using the operator but that way isnt terrible by any means
+    /usr/local/airflow/dbt_venv/bin/dbt deps --project-dir /usr/local/airflow/dbt/<your project>   <-- this is the better way to do it vs using the operator but that way isnt terrible by any means, remove operator_args if doing this
 ```
 
 ### Configuration Notes
