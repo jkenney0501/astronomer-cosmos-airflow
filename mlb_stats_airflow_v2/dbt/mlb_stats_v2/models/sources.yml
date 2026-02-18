@@ -1,0 +1,111 @@
+# ============================================================================
+# sources.yml - Raw Batting Stats Source Configuration
+# ============================================================================
+# Purpose: Defines the raw batting stats source table from Snowflake staging
+# Database: SANDBOX_DB
+# Schema: RAW_STAGE
+# Table: RAW_BATTING_STATS
+# 
+# Usage: Reference in models via {{ source('raw_stage', 'raw_batting_stats') }}
+# 
+# Notes:
+#   - Columns appear concatenated in source; may need investigation if 
+#     actually delimited (common CSV/flat file ingestion issue)
+#   - Metadata columns (FILENAME, LOAD_TS, SCAN_TIME) included for lineage
+# ============================================================================
+
+version: 2
+
+sources:
+  - name: raw_stage
+    database: SANDBOX_DB
+    schema: RAW_STAGE
+    description: "Raw staging area for ingested batting statistics"
+
+    tables:
+      - name: raw_batting_stats
+        description: "Player batting statistics loaded from source files"
+        columns:
+          - name: player
+          - name: team
+          - name: pos
+          - name: age
+          - name: g# ============================================================================
+# sources.yml - Raw Batting Stats Source Configuration
+# ============================================================================
+# Purpose: Defines the raw batting stats source table from Snowflake staging
+# Database: SANDBOX_DB
+# Schema: RAW_STAGE
+# Table: RAW_BATTING_STATS
+# 
+# Usage: Reference in models via {{ source('raw_stage', 'raw_batting_stats') }}
+# 
+# Notes:
+#   - Columns appear concatenated in source; may need investigation if 
+#     actually delimited (common CSV/flat file ingestion issue)
+#   - Metadata columns (FILENAME, LOAD_TS, SCAN_TIME) included for lineage
+# ============================================================================
+
+version: 2
+
+sources:
+  - name: raw_stage
+    database: SANDBOX_DB
+    schema: RAW_STAGE
+    description: "Raw staging area for ingested batting statistics"
+
+    tables:
+      - name: raw_batting_stats
+        description: "Player batting statistics loaded from source files"
+        columns:
+          - name: player
+          - name: team
+          - name: pos
+          - name: age
+          - name: g
+          - name: ab
+          - name: r
+          - name: h
+          - name: 2b
+          - name: 3b
+          - name: hr
+          - name: rbi
+          - name: sb
+          - name: cs
+          - name: bb
+          - name: so
+          - name: sh
+          - name: sf
+          - name: hbp
+          - name: avg
+          - name: obp
+          - name: slg
+          - name: ops
+          - name: year
+          # -- metadata columns --
+          - name: filename
+          - name: load_ts
+          - name: scan_time
+          - name: ab
+          - name: r
+          - name: h
+          - name: 2b
+          - name: 3b
+          - name: hr
+          - name: rbi
+          - name: sb
+          - name: cs
+          - name: bb
+          - name: so
+          - name: sh
+          - name: sf
+          - name: hbp
+          - name: avg
+          - name: obp
+          - name: slg
+          - name: ops
+          - name: year
+          # -- metadata columns --
+          - name: filename
+          - name: load_ts
+          - name: scan_time

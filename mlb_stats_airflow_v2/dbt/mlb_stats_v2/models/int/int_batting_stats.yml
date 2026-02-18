@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: int_batting_stats
+    description: "Intermediate batting stats with surrogate key and derived calculations"
+    
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - player_name
+              - team_code
+              - season_year
+              - position
+
+    columns:
+      - name: batting_stats_key
+        description: "Surrogate key (MD5 hash of grain columns)"
+        tests:
+          - unique
+          - not_null
+
+      # -- calculated fields --
+      - name: singles
+        description: "Singles (hits - 2b - 3b - hr)"
+
+      - name: plate_appearances
+        description: "PA = ab + bb + hbp + sh + sf"
+
+      - name: total_bases
+        description: "TB = h + 2b + (2 * 3b) + (3 * hr)"
+
+      - name: batting_avg_calc
+        description: "Calculated AVG for validation against source"
+
+      - name: isolated_power
+        description: "ISO = slg - avg (measures raw power)"
+
+      - name: stolen_base_pct
+        description: "SB% = sb / (sb + cs)"

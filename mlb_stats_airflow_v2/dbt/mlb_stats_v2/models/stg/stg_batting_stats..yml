@@ -1,0 +1,149 @@
+# models/stg/stg_batting_stats.yml
+version: 2
+
+models:
+  - name: stg_batting_stats
+    description: "Staged player batting statistics"
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+    # -- model-level tests --
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - player_name
+              - team_code
+              - season_year
+              - position 
+     
+    columns:
+      # -- identifiers --
+      - name: player_name
+        description: "Player full name"
+        tests:
+          - not_null
+
+      - name: team_code
+        description: "Team abbreviation"
+        tests:
+          - not_null
+
+      - name: position
+        description: "Fielding position"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF', 'DH', 'OF', 'IF', 'UT']
+
+      - name: season_year
+        description: "Season year"
+        tests:
+          - not_null
+
+      # -- player info --
+      - name: player_age
+        description: "Player age during season"
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 18
+                max_value: 60
+
+      # -- counting stats --
+      - name: games
+        description: "Games played"
+        tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 175
+
+      - name: at_bats
+        description: "At bats"
+
+      - name: runs
+        description: "Runs scored"
+
+      - name: hits
+        description: "Hits"
+
+      - name: doubles
+        description: "Doubles (2B)"
+
+      - name: triples
+        description: "Triples (3B)"
+
+      - name: home_runs
+        description: "Home runs"
+
+      - name: runs_batted_in
+        description: "Runs batted in"
+
+      - name: stolen_bases
+        description: "Stolen bases"
+
+      - name: caught_stealing
+        description: "Caught stealing"
+
+      - name: walks
+        description: "Walks (BB)"
+
+      - name: strikeouts
+        description: "Strikeouts"
+
+      - name: sacrifice_hits
+        description: "Sacrifice hits (bunts)"
+
+      - name: sacrifice_flies
+        description: "Sacrifice flies"
+
+      - name: hit_by_pitch
+        description: "Hit by pitch"
+
+      # -- rate stats --
+      - name: batting_avg
+        description: "Batting average"
+        tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+
+      - name: on_base_pct
+        description: "On base percentage"
+        tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+
+      - name: slugging_pct
+        description: "Slugging percentage"
+        tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 4
+
+      - name: on_base_plus_slugging
+        description: "OPS (OBP + SLG)"
+        tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 5
+
+      # -- metadata --
+      - name: source_filename
+        description: "Source file name for lineage"
+
+      - name: loaded_at
+        description: "Timestamp when record was loaded"
+        tests:
+          - not_null
+
+      - name: scanned_at
+        description: "Timestamp when source was scanned"
