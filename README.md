@@ -59,62 +59,7 @@ your_project_airflow/
 
 ---
 
-<<<<<<< HEAD
 ## Step 4: Update Config Files
-=======
-## Step 4: Configure Dockerfile
-
-Replace the contents of `Dockerfile`:
-
-```dockerfile
-# ============================================================================
-# Dockerfile - Astronomer Airflow with dbt
-# ============================================================================
-# Purpose: Build Airflow image with isolated dbt virtual environment
-# 
-# Why virtual environment?
-#   - Isolates dbt dependencies from Airflow
-#   - Avoids version conflicts between packages
-#   - Allows different dbt versions per project
-#
-# Why COPY --chown?
-#   - Sets correct file ownership for astro user
-#   - Prevents permission errors at runtime
-#
-# Why no dbt deps here?
-#   - Runs at DAG runtime via install_deps=True
-#   - Avoids build-time permission issues
-# ============================================================================
-
-FROM quay.io/astronomer/astro-runtime:12.7.1
-
-# Copy dbt project with correct ownership
-COPY --chown=astro:0 dbt /usr/local/airflow/dbt
-
-# Create virtual environment and install dbt
-RUN python -m venv /usr/local/airflow/dbt_venv && \
-    /usr/local/airflow/dbt_venv/bin/pip install --no-cache-dir dbt-snowflake==1.11.2
-
-# Alternatively:
-RUN python -m venv /usr/local/airflow/dbt_venv && \
-    /usr/local/airflow/dbt_venv/bin/pip install --no-cache-dir dbt-snowflake==1.11.2 && \
-    /usr/local/airflow/dbt_venv/bin/dbt deps --project-dir /usr/local/airflow/dbt/<your project>   <-- this is the better way to do it vs using the operator but that way isnt terrible by any means, remove operator_args if doing this
-```
-
-### Configuration Notes
-
-| Setting | Value | Notes |
-|---------|-------|-------|
-| Base Image | `astro-runtime:12.7.1` | Check [Astronomer](https://docs.astronomer.io) for latest |
-| dbt Adapter | `dbt-snowflake==1.11.2` | Match your local dbt version |
-| Venv Path | `/usr/local/airflow/dbt_venv` | Referenced in DAG |
-
----
-
-## Step 5: Configure requirements.txt
-
-Replace the contents of `requirements.txt`:
->>>>>>> 290f8e73204db64289373cfcb7fa49b786de1c27
 
 **requirements.txt:**
 ```text
